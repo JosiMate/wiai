@@ -8,3 +8,4 @@ __pycache__/
 
 # klucze odpowiedzi — tylko w _materialy-nauczycielskie, nigdy w publicznym repozytorium
 narzedzia/KLUCZ-*
+.claude/settings.local.json
