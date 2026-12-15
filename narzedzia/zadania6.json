@@ -94,5 +94,37 @@
       ],
       "oddajesz": "dwa pliki z kodem, tabelę wyników z wyjaśnieniami i trzy reguły"
     }
+  ],
+  "Dział IV. Algorytmy i struktura programu": [
+    {
+      "ozn": "A",
+      "tytul": "Algorytm spoza programu — z pomiarem",
+      "wymaga": "po temacie „Analiza programów – struktura danych oraz algorytmy”",
+      "opis": [
+        "Wybierz algorytm, którego nie było na lekcji (na przykład wyszukiwanie binarne, sortowanie przez scalanie albo szybkie, sito Eratostenesa, algorytm Euklidesa), opisz go listą kroków i schematem blokowym, a następnie zaimplementuj w JavaScripcie razem z prostszą wersją naiwną tego samego zadania.",
+        "Przedstaw analizę złożoności obu wersji — czasowej i pamięciowej — i sprawdź ją pomiarem: policz operacje (nie sekundy) dla rosnących rozmiarów danych, zestaw wyniki w tabeli i na wykresie, a rozbieżności między przewidywaniem a pomiarem wyjaśnij."
+      ],
+      "oddajesz": "kod obu wersji, schemat i listę kroków, tabelę pomiarów z wykresem oraz wniosek o tym, od jakiego rozmiaru danych różnica staje się widoczna"
+    },
+    {
+      "ozn": "B",
+      "tytul": "Zadanie algorytmiczne z arkusza INF.03 — na czas",
+      "wymaga": "po całym dziale",
+      "opis": [
+        "Znajdź w arkuszach egzaminu zawodowego INF.03 z lat poprzednich zadanie wymagające ułożenia lub zaimplementowania algorytmu. Rozwiąż je w warunkach egzaminacyjnych: bez podpowiadania sobie w trakcie, z zegarem, w wybranym języku.",
+        "Po czasie dopisz to, czego egzamin nie wymaga, a co pokazuje zrozumienie: schemat albo listę kroków swojego rozwiązania, zestaw danych brzegowych i ocenę, czy da się rozwiązać zadanie efektywniej."
+      ],
+      "oddajesz": "numer arkusza i zadania, rozwiązanie, zapis czasu pracy, schemat albo listę kroków oraz zestaw danych brzegowych z wynikami"
+    },
+    {
+      "ozn": "C",
+      "tytul": "Algorytm aplikacji — schemat, kod i testy",
+      "wymaga": "po temacie „Tworzenie schematów algorytmów na potrzeby aplikacji internetowych”",
+      "opis": [
+        "Wymyśl mechanizm potrzebny prawdziwej aplikacji internetowej, którego nie robiliśmy na lekcji (na przykład sprawdzanie sumy kontrolnej numeru, planowanie terminów bez nakładania się, wyszukiwanie w liście z podpowiedziami), i zaprojektuj go: schemat blokowy, lista kroków, opis danych wejściowych i wyniku.",
+        "Zaimplementuj go jako funkcję niezależną od strony, napisz do niej co najmniej dziesięć testów — w tym przypadki brzegowe — i podaj złożoność. Zbuduj prostą stronę, która z tej funkcji korzysta."
+      ],
+      "oddajesz": "schemat, listę kroków, plik z funkcją i testami, pliki strony oraz zestawienie: przypadek brzegowy → co się dzieje"
+    }
   ]
 }
