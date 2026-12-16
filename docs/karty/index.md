@@ -83,6 +83,11 @@ otwierasz, klikając nazwę tematu.
     "plik": "etapy-tworzenia-programu",
     "tytul": "Dział IV · Etapy tworzenia programu",
     "url": "../dzial-4/etapy-tworzenia-programu/#karta"
+  },
+  {
+    "plik": "struktura-programu",
+    "tytul": "Dział IV · Struktura programu",
+    "url": "../dzial-4/struktura-programu/#karta"
   }
 ]
 </script>

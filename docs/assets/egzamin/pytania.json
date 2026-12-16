@@ -1149,5 +1149,65 @@
     "opcje": ["Funkcja przyjmuje wyłącznie dane większe od zera, a dla pozostałych powinna odrzucić dane", "Funkcja zwraca zawsze wartość większą od zera", "Parametr minuty musi być zadeklarowany jako stała", "Pętla wykona się tyle razy, ile wynosi minuty"],
     "poprawna": 0,
     "wyjasnienie": "Warunek poprawności opisuje dane, które program przyjmuje. Dla 0 minut funkcja zwraca 4 zł, czyli wartość spoza zakresu 12–50 zł, więc dane błędne trzeba obsłużyć, np. odrzucić."
+  },
+  {
+    "id": "inf03-alg-007",
+    "obszar": "javascript",
+    "temat": "dzial-4/struktura-programu.md",
+    "pytanie": "Ile razy wykona się ciało poniższej pętli?",
+    "kod": "let n = 0;\nfor (let i = 2; i <= 8; i += 3) {\n  n++;\n}",
+    "opcje": ["2", "3", "4", "5"],
+    "poprawna": 1,
+    "wyjasnienie": "Zmienna i przyjmuje wartości 2, 5 i 8. Dla 11 warunek i <= 8 jest już fałszywy, więc pętla wykonuje się 3 razy."
+  },
+  {
+    "id": "inf03-alg-008",
+    "obszar": "javascript",
+    "temat": "dzial-4/struktura-programu.md",
+    "pytanie": "Czym w JavaScripcie różni się procedura od funkcji, jeśli rozpatrujemy ich rolę w programie?",
+    "kod": "",
+    "opcje": ["Procedura zawsze ma parametry, a funkcja nigdy", "Procedurę zapisuje się słowem procedure, a funkcję słowem function", "Funkcja oblicza i zwraca wartość, a procedura wykonuje czynność bez zwracania wyniku", "Procedura wykonuje się szybciej, bo nie jest interpretowana"],
+    "poprawna": 2,
+    "wyjasnienie": "Różnica dotyczy roli podprogramu, a nie składni — w JavaScripcie oba zapisuje się słowem function. Funkcja zwraca wynik instrukcją return, a procedura po prostu wykonuje czynność."
+  },
+  {
+    "id": "inf03-alg-009",
+    "obszar": "javascript",
+    "temat": "dzial-4/struktura-programu.md",
+    "pytanie": "Co wypisze poniższy kod?",
+    "kod": "function podwoj(x) {\n  x * 2;\n}\nconsole.log(podwoj(4));",
+    "opcje": ["8", "undefined", "NaN", "0"],
+    "poprawna": 1,
+    "wyjasnienie": "Funkcja nie zawiera instrukcji return, więc zwraca wartość undefined. Wyrażenie x * 2 jest policzone, ale wynik przepada."
+  },
+  {
+    "id": "inf03-alg-010",
+    "obszar": "javascript",
+    "temat": "dzial-4/struktura-programu.md",
+    "pytanie": "Co zgłosi interpreter po uruchomieniu poniższego kodu?",
+    "kod": "for (let i = 0; i < 3; i++) { }\nconsole.log(i);",
+    "opcje": ["Wypisze 3", "Wypisze undefined", "Zgłosi TypeError: Assignment to constant variable.", "Zgłosi ReferenceError: i is not defined"],
+    "poprawna": 3,
+    "wyjasnienie": "Zmienna zadeklarowana przez let w nagłówku pętli istnieje tylko w tej pętli. Odwołanie do niej na zewnątrz to błąd wykonania ReferenceError."
+  },
+  {
+    "id": "inf03-alg-011",
+    "obszar": "javascript",
+    "temat": "dzial-4/struktura-programu.md",
+    "pytanie": "W którym przypadku podział programu na funkcje jest trafny?",
+    "kod": "",
+    "opcje": ["Każda funkcja ma jedno zadanie, czytelną nazwę i dane przekazywane parametrami", "Wszystkie dane są w zmiennych globalnych, a funkcje nie mają parametrów", "Program ma jedną funkcję main, w której zebrano cały kod", "Każda instrukcja jest w osobnej funkcji, niezależnie od zadania"],
+    "poprawna": 0,
+    "wyjasnienie": "Dobry podział to jedno zadanie na funkcję, nazwa mówiąca o jej roli i dane przekazywane parametrami. Dzięki temu funkcję można sprawdzić osobno."
+  },
+  {
+    "id": "inf03-alg-012",
+    "obszar": "javascript",
+    "temat": "dzial-4/struktura-programu.md",
+    "pytanie": "W którym wierszu poniższego kodu znajduje się instrukcja warunkowa?",
+    "kod": "1: const kwota = 150;\n2: let razem = 0;\n3: for (const c of ceny) { razem += c; }\n4: if (razem > kwota) { console.log(\"drogo\"); }",
+    "opcje": ["W wierszu 1", "W wierszu 2", "W wierszu 3", "W wierszu 4"],
+    "poprawna": 3,
+    "wyjasnienie": "Instrukcję warunkową rozpoznajesz po słowie if. Wiersz 3 zawiera pętlę for, a wiersze 1 i 2 to sekwencja instrukcji przypisania."
   }
 ]

@@ -568,7 +568,7 @@ z uzupełnionym plikiem `js/przechowanie.js`. Kartę wypełniaj w trakcie
 
 Poprzedni temat: [Operatory arytmetyczne, bitowe, logiczne oraz relacji](../dzial-3/operatory.md).
 
-Następny temat: *Projektowanie struktury programu – instrukcje, procedury, funkcje* (w przygotowaniu).
+Następny temat: [Projektowanie struktury programu – instrukcje, procedury, funkcje](struktura-programu.md).
 Zobaczysz w nim, jak podzielić projekt z tego tematu na funkcje.
 
 !!! info "Materiały uzupełniające"

@@ -1,0 +1,295 @@
+{
+ "id": "wiai-struktura-programu",
+ "tytul": "Projektowanie struktury programu — instrukcje, procedury, funkcje",
+ "przedmiot": "PCEiKZ Szczucin · witryny i aplikacje internetowe · INF.03",
+ "klasa": "4TI",
+ "sufiks": "STRUKTURA",
+ "zadania": [
+  {
+   "nr": 1,
+   "tytul": "Rozpoznaj konstrukcje",
+   "poziom": "wymagania konieczne · ocena 2",
+   "polecenie": "Ćwiczenie 1. Dla fragmentów A–D z pliku kasa2.js wpisz: sekwencja, warunek, pętla for albo pętla while.",
+   "pola": [
+    {
+     "typ": "tabela",
+     "wiersze": [
+      [
+       "z1_a",
+       "Fragment A",
+       ""
+      ],
+      [
+       "z1_b",
+       "Fragment B",
+       ""
+      ],
+      [
+       "z1_c",
+       "Fragment C",
+       ""
+      ],
+      [
+       "z1_d",
+       "Fragment D",
+       ""
+      ]
+     ]
+    },
+    {
+     "typ": "tekst",
+     "id": "z1_ile",
+     "wiersze": 2,
+     "pytanie": "Ile razy wykona się każda z pętli? Podaj liczby i jedno zdanie, skąd je wiesz."
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "tytul": "Warunek i pętla",
+   "poziom": "wymagania konieczne i podstawowe · ocena 2–3",
+   "polecenie": "Ćwiczenie 2. Wklej własny kod z pliku znizki.js.",
+   "pola": [
+    {
+     "typ": "tekst",
+     "id": "z2_kod",
+     "wiersze": 8,
+     "pytanie": "Kod instrukcji warunkowej (zniżki) i pętli (nominały)."
+    },
+    {
+     "typ": "zrzut",
+     "id": "z2_zrzut",
+     "opis": "konsola z wynikiem dla kwoty 199 zł i z wypisanymi nominałami"
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "tytul": "Funkcja z parametrami",
+   "poziom": "wymagania podstawowe · ocena 3",
+   "polecenie": "Ćwiczenie 3. Funkcja kwotaZnizka(cena, procent) ma zwracać kwotę zniżki.",
+   "pola": [
+    {
+     "typ": "tekst",
+     "id": "z3_kod",
+     "wiersze": 4,
+     "pytanie": "Kod funkcji kwotaZnizka."
+    },
+    {
+     "typ": "tabela",
+     "wiersze": [
+      [
+       "z3_w1",
+       "kwotaZnizka(200, 10) → wynik",
+       ""
+      ],
+      [
+       "z3_w2",
+       "kwotaZnizka(120, 25) → wynik",
+       ""
+      ],
+      [
+       "z3_w3",
+       "kwotaZnizka(80, 5) → wynik",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "tytul": "Procedura czy funkcja?",
+   "poziom": "wymagania podstawowe · ocena 3",
+   "polecenie": "Ćwiczenie 4. Przy każdej z funkcji a–f wpisz „procedura” albo „funkcja” i krótkie uzasadnienie.",
+   "pola": [
+    {
+     "typ": "tabela",
+     "wiersze": [
+      [
+       "z4_a",
+       "a",
+       ""
+      ],
+      [
+       "z4_b",
+       "b",
+       ""
+      ],
+      [
+       "z4_c",
+       "c",
+       ""
+      ],
+      [
+       "z4_d",
+       "d",
+       ""
+      ],
+      [
+       "z4_e",
+       "e",
+       ""
+      ],
+      [
+       "z4_f",
+       "f",
+       ""
+      ]
+     ]
+    },
+    {
+     "typ": "tekst",
+     "id": "z4_poprawka",
+     "wiersze": 3,
+     "pytanie": "Jak poprawiłeś funkcję f i czemu wcześniej wypisywała NaN?"
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "tytul": "Zasięg zmiennych",
+   "poziom": "wymagania podstawowe · ocena 3",
+   "polecenie": "Ćwiczenie 5. Najpierw przewiduj, potem sprawdź. W każdym wierszu wpisz: przewidziany → uzyskany.",
+   "pola": [
+    {
+     "typ": "tabela",
+     "wiersze": [
+      [
+       "z5_a",
+       "Program A",
+       ""
+      ],
+      [
+       "z5_b",
+       "Program B",
+       ""
+      ],
+      [
+       "z5_c",
+       "Program C",
+       ""
+      ],
+      [
+       "z5_d",
+       "Program D",
+       ""
+      ]
+     ]
+    },
+    {
+     "typ": "tekst",
+     "id": "z5_czemu",
+     "wiersze": 4,
+     "pytanie": "Przy którym programie przewidziałeś źle (jeśli któryś)? Wyjaśnij, gdzie widoczna jest zmienna."
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "tytul": "Rozbij monolit",
+   "poziom": "wymagania rozszerzające · ocena 4",
+   "polecenie": "Ćwiczenie 6. Podziel funkcję obsluzZlecenie() w pliku monolit.js na kilka funkcji, nie zmieniając wyniku.",
+   "pola": [
+    {
+     "typ": "tekst",
+     "id": "z6_funkcje",
+     "wiersze": 5,
+     "pytanie": "Lista funkcji, na które podzieliłeś monolit (nazwa, parametry, co zwraca)."
+    },
+    {
+     "typ": "zrzut",
+     "id": "z6_zrzut",
+     "opis": "konsola z identycznym wynikiem przed i po podziale"
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "tytul": "Projekt przed kodem",
+   "poziom": "wymagania rozszerzające · ocena 4",
+   "polecenie": "Ćwiczenie 7. Aplikacja „karta serwisowa roweru” — bez kodu. Dla każdej funkcji: nazwa, parametry, wynik.",
+   "pola": [
+    {
+     "typ": "tabela",
+     "wiersze": [
+      [
+       "z7_f1",
+       "Funkcja 1 (nazwa, parametry, wynik)",
+       ""
+      ],
+      [
+       "z7_f2",
+       "Funkcja 2",
+       ""
+      ],
+      [
+       "z7_f3",
+       "Funkcja 3",
+       ""
+      ],
+      [
+       "z7_f4",
+       "Funkcja 4",
+       ""
+      ],
+      [
+       "z7_f5",
+       "Funkcja 5",
+       ""
+      ]
+     ]
+    },
+    {
+     "typ": "tekst",
+     "id": "z7_uzasadnienie",
+     "wiersze": 5,
+     "pytanie": "Uzasadnij podział: które funkcje to procedury, które liczą, i dlaczego tak."
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "tytul": "Problematyczny podział",
+   "poziom": "wymagania dopełniające · ocena 5",
+   "polecenie": "Ćwiczenie 8. Porównaj podział A (wczytaj, przetworz, wypisz) i podział B (pięć funkcji).",
+   "pola": [
+    {
+     "typ": "wybor",
+     "id": "z8_podzial",
+     "pytanie": "Lepszy jest",
+     "opcje": [
+      "podział A",
+      "podział B"
+     ]
+    },
+    {
+     "typ": "tekst",
+     "id": "z8_wady",
+     "wiersze": 5,
+     "pytanie": "Wskaż co najmniej dwie wady gorszego podziału, odwołując się do czterech cech dobrego podziału."
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "tytul": "Samoocena",
+   "poziom": "",
+   "polecenie": "Krótko i szczerze — to nie jest oceniane na stopień.",
+   "pola": [
+    {
+     "typ": "tekst",
+     "id": "s_zaskoczenie",
+     "wiersze": 3,
+     "pytanie": "Co w tym temacie zaskoczyło cię najbardziej?"
+    },
+    {
+     "typ": "tekst",
+     "id": "s_wniosek",
+     "wiersze": 3,
+     "pytanie": "Przy jakim następnym programie podzielisz kod na funkcje, zanim zaczniesz pisać? Jak to zrobisz?"
+    }
+   ]
+  }
+ ]
+}

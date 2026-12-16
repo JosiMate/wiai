@@ -6,3 +6,4 @@ title: "Dział IV. Algorytmy i struktura programu"
 append_unmatched: true
 nav:
   - "Etapy tworzenia programu komputerowego": etapy-tworzenia-programu.md
+  - "Projektowanie struktury programu – instrukcje, procedury, funkcje": struktura-programu.md
