@@ -78,6 +78,11 @@ otwierasz, klikając nazwę tematu.
     "plik": "podsumowanie-dzialu-3",
     "tytul": "Dział III · Podsumowanie działu",
     "url": "../dzial-3/podsumowanie-dzialu/#karta"
+  },
+  {
+    "plik": "etapy-tworzenia-programu",
+    "tytul": "Dział IV · Etapy tworzenia programu",
+    "url": "../dzial-4/etapy-tworzenia-programu/#karta"
   }
 ]
 </script>

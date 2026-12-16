@@ -1,0 +1,263 @@
+{
+ "id": "wiai-etapy-tworzenia-programu",
+ "tytul": "Etapy tworzenia programu komputerowego",
+ "przedmiot": "PCEiKZ Szczucin · witryny i aplikacje internetowe · INF.03",
+ "klasa": "4TI",
+ "sufiks": "ETAPY",
+ "zadania": [
+  {
+   "nr": 1,
+   "tytul": "Kolejność etapów i ich produkty",
+   "poziom": "wymagania konieczne · ocena 2",
+   "polecenie": "Ćwiczenie 1. Przy każdym produkcie wpisz numer i nazwę etapu, w którym powstaje (np. „1. analiza”).",
+   "pola": [
+    {
+     "typ": "tabela",
+     "wiersze": [
+      [
+       "z1_spec",
+       "Specyfikacja",
+       ""
+      ],
+      [
+       "z1_schemat",
+       "Schemat algorytmu",
+       ""
+      ],
+      [
+       "z1_kod",
+       "Kod źródłowy",
+       ""
+      ],
+      [
+       "z1_raport",
+       "Raport z testów",
+       ""
+      ],
+      [
+       "z1_aplikacja",
+       "Działająca aplikacja u klienta",
+       ""
+      ],
+      [
+       "z1_poprawki",
+       "Poprawki po zgłoszeniach",
+       ""
+      ]
+     ]
+    },
+    {
+     "typ": "tekst",
+     "id": "z1_kolejnosc",
+     "wiersze": 2,
+     "pytanie": "Zapisz wszystkie etapy w kolejności, od pierwszego do ostatniego, oddzielone strzałkami."
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "tytul": "Analiza zlecenia",
+   "poziom": "wymagania podstawowe · ocena 3",
+   "polecenie": "Ćwiczenie 2. Na podstawie opisu o rowerze czekającym na odbiór wypełnij trzy wiersze.",
+   "pola": [
+    {
+     "typ": "tabela",
+     "wiersze": [
+      [
+       "z2_dane",
+       "Dane wejściowe (nazwa, typ, zakres)",
+       ""
+      ],
+      [
+       "z2_wynik",
+       "Wynik (co, w jakiej postaci)",
+       ""
+      ],
+      [
+       "z2_warunki",
+       "Warunki poprawności",
+       ""
+      ]
+     ]
+    },
+    {
+     "typ": "tekst",
+     "id": "z2_blad_zalozenia",
+     "wiersze": 3,
+     "pytanie": "Czego opis nie mówi? Zapisz dwa pytania, które zadasz klientowi, zanim zaczniesz projektować."
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "tytul": "Specyfikacja do testów",
+   "poziom": "wymagania podstawowe · ocena 3",
+   "polecenie": "Ćwiczenie 3. Oczekiwany wynik wyznacz ze specyfikacji w pliku rabat.js, zanim uruchomisz funkcję. W każdym wierszu wpisz: dane → oczekiwany → otrzymany.",
+   "pola": [
+    {
+     "typ": "tabela",
+     "wiersze": [
+      [
+       "z3_t1",
+       "Test 1 — typowy",
+       ""
+      ],
+      [
+       "z3_t2",
+       "Test 2 — typowy",
+       ""
+      ],
+      [
+       "z3_t3",
+       "Test 3 — typowy",
+       ""
+      ],
+      [
+       "z3_t4",
+       "Test 4 — brzegowy",
+       ""
+      ],
+      [
+       "z3_t5",
+       "Test 5 — brzegowy",
+       ""
+      ],
+      [
+       "z3_t6",
+       "Test 6 — brzegowy",
+       ""
+      ]
+     ]
+    },
+    {
+     "typ": "zrzut",
+     "id": "z3_zrzut",
+     "opis": "konsola z wynikami sześciu testów funkcji rabat"
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "tytul": "Gdzie jest błąd?",
+   "poziom": "wymagania podstawowe i rozszerzające · ocena 3–4",
+   "polecenie": "Ćwiczenie 4. Do każdej usterki w zlecenie.js wpisz: etap, w którym powstała (analiza / projekt / kodowanie), i rodzaj (składni / wykonania / logiczny).",
+   "pola": [
+    {
+     "typ": "tabela",
+     "wiersze": [
+      [
+       "z4_b1",
+       "Usterka 1 (zatrzymuje skrypt)",
+       ""
+      ],
+      [
+       "z4_b2",
+       "Usterka 2 (ekspres)",
+       ""
+      ],
+      [
+       "z4_b3",
+       "Usterka 3 (próg 5 rowerów)",
+       ""
+      ]
+     ]
+    },
+    {
+     "typ": "tekst",
+     "id": "z4_czemu",
+     "wiersze": 3,
+     "pytanie": "Która usterka jest najgroźniejsza dla klienta i dlaczego? Czy interpreter ją zgłosił?"
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "tytul": "Minimalny cykl — opłata za przechowanie",
+   "poziom": "wymagania rozszerzające · ocena 4",
+   "polecenie": "Ćwiczenie 5. Wykonaj cykl w kolejności: specyfikacja, testy, kod.",
+   "pola": [
+    {
+     "typ": "tekst",
+     "id": "z5_spec",
+     "wiersze": 4,
+     "pytanie": "Specyfikacja: dane wejściowe, wynik, warunki poprawności."
+    },
+    {
+     "typ": "tekst",
+     "id": "z5_kod",
+     "wiersze": 8,
+     "pytanie": "Wklej kod funkcji oplata(dni)."
+    },
+    {
+     "typ": "zrzut",
+     "id": "z5_zrzut",
+     "opis": "konsola z wynikami OK dla wszystkich testów, także własnych"
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "tytul": "Zmiana wymagań",
+   "poziom": "wymagania rozszerzające i dopełniające · ocena 4–5",
+   "polecenie": "Ćwiczenie 6. Rabat dla stałego klienta; stosujemy tylko jeden, większy rabat.",
+   "pola": [
+    {
+     "typ": "tekst",
+     "id": "z6_etapy",
+     "wiersze": 5,
+     "pytanie": "Które etapy trzeba powtórzyć i co zmienia się w każdym z nich?"
+    },
+    {
+     "typ": "tekst",
+     "id": "z6_wniosek",
+     "wiersze": 3,
+     "pytanie": "Co się stanie, gdy ktoś zacznie od zmiany kodu, pomijając analizę?"
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "tytul": "Oceń cudzy plan",
+   "poziom": "wymagania dopełniające · ocena 5",
+   "polecenie": "Ćwiczenie 7. Porównaj plan A (bez testów) i plan B (bez analizy i projektu).",
+   "pola": [
+    {
+     "typ": "wybor",
+     "id": "z7_plan",
+     "pytanie": "Wcześniej zawiedzie",
+     "opcje": [
+      "plan A — bez testów",
+      "plan B — bez analizy i projektu",
+      "oba w tym samym momencie"
+     ]
+    },
+    {
+     "typ": "tekst",
+     "id": "z7_uzasadnienie",
+     "wiersze": 5,
+     "pytanie": "Uzasadnij wybór: w którym momencie zobaczysz skutki i co będzie kosztowało więcej? Użyj jednego przykładu z danych (np. próg 5 rowerów)."
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "tytul": "Samoocena",
+   "poziom": "",
+   "polecenie": "Krótko i szczerze — to nie jest oceniane na stopień.",
+   "pola": [
+    {
+     "typ": "tekst",
+     "id": "s_zaskoczenie",
+     "wiersze": 3,
+     "pytanie": "Co w tym temacie zaskoczyło cię najbardziej?"
+    },
+    {
+     "typ": "tekst",
+     "id": "s_wniosek",
+     "wiersze": 3,
+     "pytanie": "Który etap będziesz od dziś robić świadomie, a nie „przy okazji”? Dlaczego?"
+    }
+   ]
+  }
+ ]
+}

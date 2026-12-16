@@ -67,7 +67,7 @@ to powtórzenie i sprawdzian końcowy.
 
 | Temat | Godz. | Materiały |
 | --- | :---: | --- |
-| Etapy tworzenia programu komputerowego | 3 | *w przygotowaniu* |
+| **[Etapy tworzenia programu komputerowego](dzial-4/etapy-tworzenia-programu.md)** | 3 | :material-check-circle:{ title="Materiał gotowy" } gotowe |
 | Projektowanie struktury programu – instrukcje, procedury, funkcje | 3 | *w przygotowaniu* |
 | Algorytmy w postaci schematów blokowych i list kroków | 3 | *w przygotowaniu* |
 | Analiza programów – struktura danych oraz algorytmy | 3 | *w przygotowaniu* |

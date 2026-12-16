@@ -1089,5 +1089,65 @@
     "opcje": ["53", "5 3", "Błąd składni", "8"],
     "poprawna": 3,
     "wyjasnienie": "W PHP operator + zawsze dodaje, więc napis liczbowy \"5\" zamienia się na liczbę, a wynik to 8. W JavaScripcie ten sam zapis dałby \"53\"."
+  },
+  {
+    "id": "inf03-alg-001",
+    "obszar": "javascript",
+    "temat": "dzial-4/etapy-tworzenia-programu.md",
+    "pytanie": "Który zapis przedstawia właściwą kolejność etapów tworzenia programu komputerowego?",
+    "kod": "",
+    "opcje": ["analiza, projekt, kodowanie, testowanie, wdrożenie", "projekt, analiza, kodowanie, wdrożenie, testowanie", "kodowanie, analiza, projekt, testowanie, wdrożenie", "analiza, kodowanie, projekt, testowanie, wdrożenie"],
+    "poprawna": 0,
+    "wyjasnienie": "Najpierw ustala się, co program ma robić (analiza), potem jak (projekt), następnie powstaje kod, który się testuje, a dopiero potem wdraża. Po wdrożeniu rozpoczyna się konserwacja."
+  },
+  {
+    "id": "inf03-alg-002",
+    "obszar": "javascript",
+    "temat": "dzial-4/etapy-tworzenia-programu.md",
+    "pytanie": "Co jest produktem etapu analizy w procesie tworzenia programu?",
+    "kod": "",
+    "opcje": ["Kod źródłowy w wybranym języku", "Specyfikacja: dane wejściowe, wynik i warunki poprawności", "Raport z wykonanych testów", "Instalator gotowej aplikacji"],
+    "poprawna": 1,
+    "wyjasnienie": "Analiza kończy się opisem wymagań. To na nim opiera się projekt, a oczekiwane wyniki testów wyznacza się właśnie ze specyfikacji."
+  },
+  {
+    "id": "inf03-alg-003",
+    "obszar": "javascript",
+    "temat": "dzial-4/etapy-tworzenia-programu.md",
+    "pytanie": "Który błąd w poniższej funkcji wykryje dopiero testowanie, a nie interpreter?",
+    "kod": "function cena(rowery) {\n  const kwota = 90 * rowery;\n  if (rowery > 5) { return kwota * 0.9; }\n  return kwota;\n}\n// specyfikacja: rabat 10% od 5 rowerów",
+    "opcje": ["Brak średnika po deklaracji kwoty", "Użycie operatora > zamiast >=, przez co 5 rowerów nie dostaje rabatu", "Nieistniejąca zmienna wewnątrz funkcji", "Brak nawiasu zamykającego blok"],
+    "poprawna": 1,
+    "wyjasnienie": "Funkcja jest poprawna składniowo i nie zgłasza błędu przy działaniu — to błąd logiczny. Tylko test z wartością brzegową 5 pokaże, że wynik różni się od specyfikacji."
+  },
+  {
+    "id": "inf03-alg-004",
+    "obszar": "javascript",
+    "temat": "dzial-4/etapy-tworzenia-programu.md",
+    "pytanie": "Który zestaw danych testowych dla warunku „rabat od 5 rowerów” zawiera przypadki brzegowe?",
+    "kod": "",
+    "opcje": ["1, 2, 3", "10, 20, 30", "4, 5, 6", "7, 9, 11"],
+    "poprawna": 2,
+    "wyjasnienie": "Przypadki brzegowe leżą przy granicy warunku: tuż pod nią (4), na niej (5) i tuż nad nią (6). Pozostałe zestawy są od granicy zbyt odległe, by wykryć pomyłkę między > a >=."
+  },
+  {
+    "id": "inf03-alg-005",
+    "obszar": "javascript",
+    "temat": "dzial-4/etapy-tworzenia-programu.md",
+    "pytanie": "W którym etapie najtaniej poprawić błąd w wymaganiu klienta?",
+    "kod": "",
+    "opcje": ["Podczas wdrożenia", "Po zgłoszeniu przez użytkownika w konserwacji", "Podczas kodowania", "W analizie, zanim powstanie projekt i kod"],
+    "poprawna": 3,
+    "wyjasnienie": "Błąd w wymaganiu poprawiony w analizie nie zmienia jeszcze projektu ani kodu. Poprawiany później, wymusza powtórzenie wszystkich etapów, które już się odbyły."
+  },
+  {
+    "id": "inf03-alg-006",
+    "obszar": "javascript",
+    "temat": "dzial-4/etapy-tworzenia-programu.md",
+    "pytanie": "Co oznacza warunek poprawności „minuty > 0” w specyfikacji funkcji obliczającej cenę wypożyczenia?",
+    "kod": "function koszt(minuty) {\n  const godziny = Math.ceil(minuty / 60);\n  return Math.min(12 + (godziny - 1) * 8, 50);\n}",
+    "opcje": ["Funkcja przyjmuje wyłącznie dane większe od zera, a dla pozostałych powinna odrzucić dane", "Funkcja zwraca zawsze wartość większą od zera", "Parametr minuty musi być zadeklarowany jako stała", "Pętla wykona się tyle razy, ile wynosi minuty"],
+    "poprawna": 0,
+    "wyjasnienie": "Warunek poprawności opisuje dane, które program przyjmuje. Dla 0 minut funkcja zwraca 4 zł, czyli wartość spoza zakresu 12–50 zł, więc dane błędne trzeba obsłużyć, np. odrzucić."
   }
 ]
