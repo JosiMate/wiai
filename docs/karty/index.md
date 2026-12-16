@@ -73,6 +73,11 @@ otwierasz, klikając nazwę tematu.
     "plik": "operatory",
     "tytul": "Dział III · Operatory",
     "url": "../dzial-3/operatory/#karta"
+  },
+  {
+    "plik": "podsumowanie-dzialu-3",
+    "tytul": "Dział III · Podsumowanie działu",
+    "url": "../dzial-3/podsumowanie-dzialu/#karta"
   }
 ]
 </script>

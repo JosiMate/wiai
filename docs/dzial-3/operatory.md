@@ -884,6 +884,7 @@ Z tego tematu oddajesz **kartę pracy** w formacie Word. Kartę wypełniaj w tra
 ---
 
 Poprzedni temat: [Tworzenie własnych typów danych w wybranych językach programowania](tworzenie-typow-danych.md).
+Następny temat: [Podsumowanie działu III — wycena zlecenia](podsumowanie-dzialu.md).
 
 !!! info "Materiały uzupełniające"
 

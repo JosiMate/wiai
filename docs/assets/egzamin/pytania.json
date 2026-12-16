@@ -1029,5 +1029,65 @@
     "opcje": ["Wartość zostanie zmieniona", "Pojawi się tylko ostrzeżenie Warning", "Zostanie zgłoszony błąd Cannot modify readonly property", "Właściwość zostanie usunięta"],
     "poprawna": 2,
     "wyjasnienie": "Właściwość readonly można zainicjować tylko raz, wewnątrz klasy. Każda późniejsza zmiana kończy się błędem Error."
+  },
+  {
+    "id": "inf03-js-030",
+    "obszar": "javascript",
+    "temat": "dzial-3/podsumowanie-dzialu.md",
+    "pytanie": "Co zobaczysz w konsoli po uruchomieniu skryptu z dodawaniem i odejmowaniem napisu?",
+    "kod": "console.log(\"5\" + 3, \"5\" - 3);",
+    "opcje": ["53 2", "8 2", "53 NaN", "8 53"],
+    "poprawna": 0,
+    "wyjasnienie": "Operator + z napisem skleja, więc \"5\" + 3 daje \"53\". Operator - zawsze liczy, więc \"5\" - 3 daje 2."
+  },
+  {
+    "id": "inf03-js-031",
+    "obszar": "javascript",
+    "temat": "dzial-3/podsumowanie-dzialu.md",
+    "pytanie": "Co się stanie po wykonaniu poniższego kodu JavaScript?",
+    "kod": "const stawka = 80;\nstawka = 90;\nconsole.log(stawka);",
+    "opcje": ["Wypisze 90", "Wypisze 80", "Zgłosi TypeError: Assignment to constant variable.", "Wypisze undefined"],
+    "poprawna": 2,
+    "wyjasnienie": "Wartości zmiennej zadeklarowanej przez const nie można zmienić. Próba przypisania kończy się błędem TypeError i program zatrzymuje się w tym wierszu."
+  },
+  {
+    "id": "inf03-js-032",
+    "obszar": "javascript",
+    "temat": "dzial-3/podsumowanie-dzialu.md",
+    "pytanie": "Jaki wynik da porównanie liczb zmiennoprzecinkowych w poniższym kodzie?",
+    "kod": "console.log(0.1 + 0.2 === 0.3);",
+    "opcje": ["true", "false", "0.3", "NaN"],
+    "poprawna": 1,
+    "wyjasnienie": "Liczby zmiennoprzecinkowe są zapisane dwójkowo i 0.1 + 0.2 daje 0.30000000000000004. Takie liczby porównuje się z tolerancją, np. Math.abs(a - b) < 0.005."
+  },
+  {
+    "id": "inf03-js-033",
+    "obszar": "javascript",
+    "temat": "dzial-3/podsumowanie-dzialu.md",
+    "pytanie": "Na czym polega dynamiczne typowanie w JavaScripcie?",
+    "kod": "",
+    "opcje": ["Typ zmiennej trzeba podać w deklaracji i nie można go zmienić", "Kompilator odrzuca program, w którym typy się nie zgadzają", "Typ zmiennej zależy od jej nazwy i prefiksu", "Typ ma wartość, a ta sama zmienna może przechowywać różne typy"],
+    "poprawna": 3,
+    "wyjasnienie": "W JavaScripcie typ należy do wartości, a nie do zmiennej. To wygodne, ale ryzykowne: \"5\" + 3 daje \"53\", a nie 8."
+  },
+  {
+    "id": "inf03-php-024",
+    "obszar": "php",
+    "temat": "dzial-3/podsumowanie-dzialu.md",
+    "pytanie": "Który zapis w PHP 8.2 tworzy typ wyliczeniowy o wartościach tekstowych?",
+    "kod": "",
+    "opcje": ["enum Status { Przyjete, Gotowe }", "const Status = ['przyjęte', 'gotowe'];", "enum Status: string { case Przyjete = 'przyjęte'; case Gotowe = 'gotowe'; }", "class Status extends Enum { }"],
+    "poprawna": 2,
+    "wyjasnienie": "Typ wyliczeniowy z wartościami tekstowymi deklaruje się jako enum Nazwa: string, a każdy przypadek zapisuje słowem case i przypisuje mu wartość."
+  },
+  {
+    "id": "inf03-php-025",
+    "obszar": "php",
+    "temat": "dzial-3/podsumowanie-dzialu.md",
+    "pytanie": "Co wypisze poniższy kod PHP 8?",
+    "kod": "<?php\necho \"5\" + 3;",
+    "opcje": ["53", "5 3", "Błąd składni", "8"],
+    "poprawna": 3,
+    "wyjasnienie": "W PHP operator + zawsze dodaje, więc napis liczbowy \"5\" zamienia się na liczbę, a wynik to 8. W JavaScripcie ten sam zapis dałby \"53\"."
   }
 ]

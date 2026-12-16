@@ -1,0 +1,257 @@
+{
+ "id": "wiai-podsumowanie-dzialu-3",
+ "tytul": "Podsumowanie działu III — wycena zlecenia",
+ "przedmiot": "PCEiKZ Szczucin · witryny i aplikacje internetowe · INF.03",
+ "klasa": "4TI",
+ "sufiks": "DZIAL3",
+ "zadania": [
+  {
+   "nr": 1,
+   "tytul": "Jaki typ?",
+   "poziom": "wymagania konieczne · ocena 2",
+   "polecenie": "Ćwiczenie 1. Dla każdej informacji wpisz typ w C / JavaScripcie / PHP.",
+   "pola": [
+    {
+     "typ": "tabela",
+     "wiersze": [
+      [
+       "p1_a",
+       "a) liczba rowerów",
+       ""
+      ],
+      [
+       "p1_b",
+       "b) cena naprawy z groszami",
+       ""
+      ],
+      [
+       "p1_c",
+       "c) nazwisko klienta",
+       ""
+      ],
+      [
+       "p1_d",
+       "d) czy klient jest stały",
+       ""
+      ],
+      [
+       "p1_e",
+       "e) numer telefonu klienta",
+       ""
+      ],
+      [
+       "p1_f",
+       "f) status zlecenia",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "tytul": "Wycena naprawy",
+   "poziom": "wymagania podstawowe · ocena 3",
+   "polecenie": "Ćwiczenie 2. Plik <code>js/wycena.js</code>.",
+   "pola": [
+    {
+     "typ": "tekst",
+     "id": "p2_kod",
+     "wiersze": 10,
+     "pytanie": "Wklej stałe, zamianę napisów na liczby i obliczenia z ZADANIA 1–3."
+    },
+    {
+     "typ": "tabela",
+     "wiersze": [
+      [
+       "p2_typeof",
+       "Co wypisuje typeof dla napisu z formularza, a co po Number(...)?",
+       ""
+      ],
+      [
+       "p2_float",
+       "Co wypisało 0.1 + 0.2 === 0.3 i dlaczego?",
+       ""
+      ]
+     ]
+    },
+    {
+     "typ": "zrzut",
+     "id": "p2_zrzut",
+     "opis": "konsola F12: Robocizna 200.00, Netto 319.90, Rabat 31.99, Brutto 354.13"
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "tytul": "Zlecenia w JavaScripcie",
+   "poziom": "wymagania podstawowe · ocena 3",
+   "polecenie": "Ćwiczenie 3. Plik <code>js/zlecenie.js</code>.",
+   "pola": [
+    {
+     "typ": "tekst",
+     "id": "p3_kod",
+     "wiersze": 10,
+     "pytanie": "Wklej metodę gotowe() oraz pętle z ZADANIA 2–4."
+    },
+    {
+     "typ": "zrzut",
+     "id": "p3_zrzut",
+     "opis": "konsola F12: cztery opisy zleceń, Suma gotowych: 560 zł, Najdroższe: #1046 Kowalski"
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "tytul": "To samo w PHP",
+   "poziom": "wymagania rozszerzające · ocena 4",
+   "polecenie": "Ćwiczenie 4. Plik <code>zlecenie.php</code>.",
+   "pola": [
+    {
+     "typ": "tekst",
+     "id": "p4_kod",
+     "wiersze": 10,
+     "pytanie": "Wklej pętle z ZADANIA 1–3."
+    },
+    {
+     "typ": "tabela",
+     "wiersze": [
+      [
+       "p4_blad",
+       "Jaki komunikat zgłasza PHP przy zmianie $zlecenia[0]->nr?",
+       ""
+      ],
+      [
+       "p4_dlaczego",
+       "Dlaczego status można zmienić, a numer nie?",
+       ""
+      ]
+     ]
+    },
+    {
+     "typ": "zrzut",
+     "id": "p4_zrzut",
+     "opis": "przeglądarka: wynik zlecenie.php z sumą 560,00 zł i licznikami statusów"
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "tytul": "Przeczytaj program w C",
+   "poziom": "wymagania rozszerzające · ocena 4",
+   "polecenie": "Ćwiczenie 5. Program <code>c/zlecenie.c</code> tylko czytasz — odpowiedzi wpisz przed sprawdzeniem.",
+   "pola": [
+    {
+     "typ": "tabela",
+     "wiersze": [
+      [
+       "p5_1",
+       "Wiersz 1 (Suma)",
+       ""
+      ],
+      [
+       "p5_2",
+       "Wiersz 2 (Srednia)",
+       ""
+      ],
+      [
+       "p5_3",
+       "Wiersz 3 (Na 4 stanowiska)",
+       ""
+      ],
+      [
+       "p5_4",
+       "Wiersz 4 (Status 1047)",
+       ""
+      ],
+      [
+       "p5_5",
+       "Wiersz 5 (Gotowych)",
+       ""
+      ],
+      [
+       "p5_6",
+       "Wiersz 6 (Licznik)",
+       ""
+      ],
+      [
+       "p5_7",
+       "Wiersz 7 (Bity)",
+       ""
+      ]
+     ]
+    },
+    {
+     "typ": "tekst",
+     "id": "p5_wnioski",
+     "wiersze": 3,
+     "pytanie": "W których wierszach twoje przewidywanie było błędne i dlaczego?"
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "tytul": "Zaprojektuj własny typ",
+   "poziom": "wymagania dopełniające · ocena 5",
+   "polecenie": "Ćwiczenie 6. Typ złożony Rower z co najmniej pięcioma polami.",
+   "pola": [
+    {
+     "typ": "tabela",
+     "wiersze": [
+      [
+       "p6_1",
+       "Pole 1: typ w C / JS albo PHP / uzasadnienie",
+       ""
+      ],
+      [
+       "p6_2",
+       "Pole 2: typ w C / JS albo PHP / uzasadnienie",
+       ""
+      ],
+      [
+       "p6_3",
+       "Pole 3: typ w C / JS albo PHP / uzasadnienie",
+       ""
+      ],
+      [
+       "p6_4",
+       "Pole 4: typ w C / JS albo PHP / uzasadnienie",
+       ""
+      ],
+      [
+       "p6_5",
+       "Pole 5: typ w C / JS albo PHP / uzasadnienie",
+       ""
+      ]
+     ]
+    },
+    {
+     "typ": "tekst",
+     "id": "p6_zakres",
+     "wiersze": 4,
+     "pytanie": "Podaj jeden przykład, w którym mniejszy typ w C wystarcza, i jeden, w którym byłby błędem (zakres wartości)."
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "tytul": "Samoocena",
+   "poziom": "",
+   "polecenie": "Krótko i szczerze — to nie jest oceniane na stopień.",
+   "pola": [
+    {
+     "typ": "tekst",
+     "id": "s_zaskoczenie",
+     "wiersze": 2,
+     "pytanie": "Co w tym dziale najbardziej cię zaskoczyło?"
+    },
+    {
+     "typ": "tekst",
+     "id": "s_wniosek",
+     "wiersze": 2,
+     "pytanie": "Który temat działu III musisz jeszcze powtórzyć i jak to zrobisz?"
+    }
+   ]
+  }
+ ]
+}

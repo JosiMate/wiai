@@ -59,6 +59,7 @@ to powtórzenie i sprawdzian końcowy.
 | **[Własne typy danych – typ wyliczeniowy, unie, klasy, tablice](dzial-3/wlasne-typy-danych.md)** | 3 | :material-check-circle:{ title="Materiał gotowy" } gotowe |
 | **[Tworzenie własnych typów danych w wybranych językach programowania](dzial-3/tworzenie-typow-danych.md)** | 3 | :material-check-circle:{ title="Materiał gotowy" } gotowe |
 | **[Operatory arytmetyczne, bitowe, logiczne oraz relacji](dzial-3/operatory.md)** | 3 | :material-check-circle:{ title="Materiał gotowy" } gotowe |
+| **[Podsumowanie działu III — wycena zlecenia](dzial-3/podsumowanie-dzialu.md)** | 3 | :material-check-circle:{ title="Materiał gotowy" } gotowe |
 
 ### Dział IV. Algorytmy i struktura programu
 
