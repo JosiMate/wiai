@@ -7,6 +7,8 @@
  * skryptu Google nauczyciela (adres w ODBIOR), który zapisuje je na jego Dysku.
  * „Zapisz → Na Dysk” / „Wczytaj → Z Dysku” (skrypt w wersji 7) przenoszą pracę w toku
  * między komputerami po klasie, numerze i kodzie z karteczki — to nie jest oddanie karty.
+ * „Praca w grupie” (skrypt w wersji 9): 2–4 osoby, numer i kod każdej przy wysyłce,
+ * obowiązkowe „Kto co zrobił”; skrypt zapisuje kopię pod każdym numerem albo nic.
  *
  * Użycie w Markdownie:   <div class="karta-pracy" data-karta="systemy-operacyjne"></div>
  */
@@ -162,7 +164,7 @@
      w niej jest. */
   function policzWypelnione(dane, def) {
     return Object.entries(dane || {}).filter(([k, v]) =>
-      v !== "" && v != null && k !== "_zapisano" && k !== "_data_domyslna"
+      v !== "" && v != null && k !== "_zapisano" && k !== "_data_domyslna" && !poleZespolu(k)
       && !(k === "_klasa" && def && v === def.klasa)
       && !(k === "_data" && dane && v === dane._data_domyslna)).length;
   }
@@ -186,6 +188,55 @@
       if (dane._data && dane._data === dane._data_domyslna) n -= 1;
     }
     return n;
+  }
+
+  /* ─────────────────────── praca w grupie ───────────────────────
+     Uczeń sam włącza w nagłówku „Praca w grupie” (_grupa = "1"). Osoba przy
+     komputerze to „Numer w dzienniku” (_nr), pozostali to _zespol_2…_zespol_4;
+     „Kto co zrobił” (_kto_co) jest wtedy obowiązkowe. Te pola nie liczą się
+     do postępu ani do skrótu odpowiedzi — to nie są odpowiedzi na zadania.
+     Kody z karteczek osób 2–4 są tylko w polach na stronie (nigdzie nie
+     zapisywane) — komputer w pracowni jest wspólny. */
+  const MAKS_ZESPOL = 4;
+  const poleZespolu = (k) => k === "_grupa" || k === "_kto_co" || /^_zespol_\d$/.test(k);
+
+  /* null, gdy praca indywidualna; inaczej numery (osoba 1 pierwsza) i „Kto co zrobił”. */
+  function zespolKarty(dane) {
+    if (!dane || dane._grupa !== "1") return null;
+    const numery = [dane._nr];
+    for (let i = 2; i <= MAKS_ZESPOL; i++) numery.push(dane["_zespol_" + i]);
+    return { numery: numery.map((n) => String(n ?? "").trim()).filter(Boolean)
+               .map((n) => (/^\d+$/.test(n) ? String(+n) : n)),   // „03” → „3”
+             ktoCo: String(dane._kto_co || "").trim() };
+  }
+
+  /* Tekst błędu albo "" — sprawdzane przed wysłaniem i przed pobraniem Worda. */
+  function bladZespolu(dane) {
+    const z = zespolKarty(dane);
+    if (!z) return "";
+    if (!String(dane._nr || "").trim()) return "Wpisz numer w dzienniku osoby, która siedzi przy komputerze.";
+    const zly = z.numery.find((n) => !/^\d{1,2}$/.test(n) || +n < 1 || +n > 60);
+    if (zly) return `„${esc(zly)}” to nie jest numer w dzienniku — wpisz liczbę od 1 do 60.`;
+    if (z.numery.length < 2) return "W pracy w grupie wpisz numery co najmniej dwóch osób (najwyżej czterech) — albo wyłącz „Praca w grupie”.";
+    const pow = z.numery.find((n, i) => z.numery.findIndex((m) => +m === +n) !== i);
+    if (pow) return `Numer ${esc(pow)} jest wpisany dwa razy — każda osoba z zespołu wpisuje swój numer.`;
+    if (!z.ktoCo) return "Uzupełnij „Kto co zrobił” — w pracy w grupie bez tego karty nie da się wysłać ani pobrać jako Word.";
+    return "";
+  }
+
+  /* Kilka reguł dla bloku zespołu — reszta wyglądu karty jest w CSS serwisu. */
+  function stylZespolu() {
+    if (document.getElementById("kp-zespol-styl")) return;
+    const s = document.createElement("style");
+    s.id = "kp-zespol-styl";
+    s.textContent = `.kp-grupa-wybor{display:inline-flex;align-items:center;gap:.5em;font-size:.8rem;font-weight:700;margin:.2em 0 .4em;cursor:pointer}
+.kp-zespol{border-left:4px solid var(--md-accent-fg-color,#7c4dff);padding:.2em 0 .2em .8em;margin:.2em 0 .8em}
+.kp-zespol[hidden]{display:none}
+.kp-zespol-info{font-size:.72rem;opacity:.8;margin:.2em 0 .4em}
+.kp-zespol td input{width:100%}
+.kp-zespol .kp-zespol-wiersz td{display:flex;gap:.5em}
+.kp-zespol .kp-zespol-wiersz input[data-pole]{flex:0 0 6em}`;
+    document.head.appendChild(s);
   }
 
   /* Wspólna koperta pliku z postępem. Na stronie przeglądu kart czyta ją
@@ -275,6 +326,24 @@
                 value="${esc(kodSesji())}" placeholder="do wysyłania i Dysku, np. K7MPQ"
                 style="text-transform:uppercase;letter-spacing:.12em"></td></tr>` : ""}
         </tbody></table>
+        <label class="kp-grupa-wybor"><input type="checkbox" class="kp-grupa"
+            ${dane._grupa === "1" ? "checked" : ""}> Praca w grupie (2–4 osoby)</label>
+        <div class="kp-zespol" ${dane._grupa === "1" ? "" : "hidden"}>
+          <p class="kp-zespol-info">Osoba 1 to numer wpisany wyżej (kto siedzi przy komputerze). Wpiszcie
+            numery pozostałych osób${ODBIOR ? " i przy wysyłce każdy swój kod z karteczki" : ""}. Puste wiersze się pomija.
+            Każdy z zespołu dostaje tę samą pracę.</p>
+          <table class="kp-tabela"><tbody>
+            ${[2, 3, 4].map((i) => `<tr class="kp-zespol-wiersz"><th scope="row">Osoba ${i} — numer${ODBIOR ? " i kod" : ""}</th>
+              <td><input type="text" data-pole="_zespol_${i}" inputmode="numeric" placeholder="nr"
+                  value="${esc(dane["_zespol_" + i] || "")}">
+                ${ODBIOR ? `<input type="text" class="kp-kod-zespol" data-osoba="${i}" autocomplete="off"
+                  spellcheck="false" maxlength="7" placeholder="kod z karteczki"
+                  style="text-transform:uppercase;letter-spacing:.12em">` : ""}</td></tr>`).join("")}
+          </tbody></table>
+          <label class="kp-pole"><span class="kp-pytanie">Kto co zrobił (obowiązkowe)</span>
+            <textarea data-pole="_kto_co" rows="3" placeholder="np. nr 3 — zadania 1–2, nr 7 — zadanie 3 i zrzuty, nr 12 — wnioski">${esc(dane._kto_co || "")}</textarea>
+          </label>
+        </div>
       </div>
       ${zadania}
       <div class="kp-zal-host"></div>
@@ -341,9 +410,13 @@
       border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: ACCENT, space: 6 } },
       children: [T(def.tytul, { size: 24 })] }));
 
+    /* Praca w grupie: numery całego zespołu w nagłówku — ten sam plik oddaje
+       w dzienniku każda osoba, a sprawdz_karty.py rozpoznaje zespół po tym wierszu. */
+    const zesp = zespolKarty(dane);
     dzieci.push(new Table({ columnWidths: [3400, W - 3400], width: { size: W, type: WidthType.DXA },
       rows: [wiersz2("Numer w dzienniku", dane._nr), wiersz2("Klasa", dane._klasa, "F2F2F2"),
-             wiersz2("Data", dane._data)] }));
+             wiersz2("Data", dane._data),
+             ...(zesp ? [wiersz2("Zespół (numery w dzienniku)", zesp.numery.join(" + "), "F2F2F2")] : [])] }));
 
     for (const z of def.zadania) {
       dzieci.push(new Paragraph({ heading: HeadingLevel.HEADING_2, spacing: { before: 340, after: 60 },
@@ -380,6 +453,13 @@
       }
     }
 
+    if (zesp) {
+      dzieci.push(new Paragraph({ heading: HeadingLevel.HEADING_2, spacing: { before: 340, after: 60 },
+        children: [T("Kto co zrobił", { bold: true, size: 25, color: ACCENT })] }));
+      if (zesp.ktoCo) zesp.ktoCo.split(/\n+/).forEach((l) => dzieci.push(P(l, { size: 21, after: 60 })));
+      else dzieci.push(P("[brak odpowiedzi]", { italics: true, color: "C00000", size: 19 }));
+    }
+
     /* Załączniki: w dokumencie tylko ich lista — same pliki jadą osobno
        (z „Wyślij do nauczyciela” albo dołączone w dzienniku). */
     const zal = await zalLista(def.id);
@@ -399,7 +479,7 @@
        odpowiedzi (bez numeru, klasy i daty): dwie identyczne karty mają ten
        sam skrót, a z samego skrótu odpowiedzi nie da się odczytać. */
     const pomin = new Set(["_nr", "_klasa", "_data", "_data_domyslna", "_zapisano"]);
-    const tekstOdp = Object.keys(dane || {}).filter((k) => !pomin.has(k)).sort()
+    const tekstOdp = Object.keys(dane || {}).filter((k) => !pomin.has(k) && !poleZespolu(k)).sort()
       .map((k) => `${k}=${String(dane[k] ?? "").trim().toLowerCase().replace(/\s+/g, " ")}`)
       .filter((w) => !w.endsWith("=")).join("\n");
     let skrot = 0x811c9dc5;
@@ -423,11 +503,14 @@
       ["wszystkie", String(wsz)],
       ["odpowiedzi_skrot", tekstOdp ? skrot.toString(16) : ""],
       ["zalaczniki", zal.map((z) => z.nazwa).join(" | ")],
+      // praca w grupie: numery zespołu (osoba 1 pierwsza) i „Kto co zrobił”; przy pracy indywidualnej „-”
+      ["zespol", zesp ? zesp.numery.join(",") : ""],
+      ["kto_co", zesp ? zesp.ktoCo : ""],
       /* Kopia odpowiedzi do automatycznego sprawdzania kluczem (skrypt
          sprawdz_karty.py nauczyciela). Te same treści, które są widoczne
          w dokumencie; zrzuty ekranu zastępuje znacznik „[zrzut]”. */
       ["odpowiedzi_json", JSON.stringify(Object.fromEntries(Object.entries(dane || {})
-        .filter(([k, v]) => !pomin.has(k) && v !== "" && v != null)
+        .filter(([k, v]) => !pomin.has(k) && !poleZespolu(k) && v !== "" && v != null)
         .map(([k, v]) => [k, /^data:/.test(String(v)) ? "[zrzut]" : String(v)])))],
     ].map(([name, value]) => ({ name, value: String(value) || "-" }));
 
@@ -543,6 +626,15 @@
       const p = e.target.dataset.pole;
       if (p) zapiszPole(p, e.target.value);
     });
+
+    // przełącznik „Praca w grupie” — pokazuje/chowa blok zespołu bez przerysowania karty
+    stylZespolu();
+    const przelacznik = host.querySelector(".kp-grupa");
+    przelacznik.addEventListener("change", () => {
+      if (!zapiszPole("_grupa", przelacznik.checked ? "1" : "")) { przelacznik.checked = !przelacznik.checked; return; }
+      host.querySelector(".kp-zespol").hidden = !przelacznik.checked;
+      if (przelacznik.checked) host.querySelector('[data-pole="_zespol_2"]').focus();
+    });
     host.addEventListener("change", (e) => {
       const p = e.target.dataset.pole;
       if (p && e.target.type !== "file") {
@@ -591,6 +683,12 @@
         host.querySelector('[data-pole="_nr"]').focus();
         return;
       }
+      const bladZ = bladZespolu(dane);
+      if (bladZ) {
+        status.innerHTML = bladZ;
+        status.className = "kp-status kp-blad";
+        return;
+      }
       btn.disabled = true;
       status.textContent = typeof docx === "undefined"
           ? "Pobieram moduł tworzący dokumenty (raz na sesję)…" : "Składam dokument…";
@@ -600,7 +698,8 @@
         const nazwa = await generuj(def, dane, status);
         if (nazwa) {
           status.textContent = `Pobrano plik ${nazwa}. Teraz dołącz go w Dzienniku VULCAN` +
-            (ODBIOR ? " — albo zamiast tego kliknij „Wyślij do nauczyciela”." : ".");
+            (ODBIOR ? " — albo zamiast tego kliknij „Wyślij do nauczyciela”." : ".") +
+            (zespolKarty(dane) ? " Praca w grupie: ten sam plik oddaje w dzienniku każda osoba z zespołu." : "");
           status.className = "kp-status kp-ok";
         }
       } catch (err) {
@@ -634,6 +733,27 @@
       const blad = (t) => { status.innerHTML = t; status.className = "kp-status kp-blad"; };
       if (!String(dane._nr || "").trim()) { blad("Wpisz najpierw numer w dzienniku."); host.querySelector('[data-pole="_nr"]').focus(); return; }
       if (kod.length !== 5) { blad("Wpisz kod z karteczki — 5 znaków. Nie masz go? Pobierz dokument Word i oddaj go w Dzienniku VULCAN."); kodPole.focus(); return; }
+      /* Praca w grupie: numer i kod każdej osoby; skrypt Google v9 sprawdza wszystkie
+         i zapisuje kopię pod każdym numerem — albo nie zapisuje nic. */
+      const zesp = zespolKarty(dane);
+      let zespolDoWysylki = null;
+      if (zesp) {
+        const bladZ = bladZespolu(dane);
+        if (bladZ) { blad(bladZ); return; }
+        zespolDoWysylki = [{ numer: String(dane._nr).trim(), kod }];
+        for (let i = 2; i <= MAKS_ZESPOL; i++) {
+          const nr = String(dane["_zespol_" + i] || "").trim();
+          if (!nr) continue;
+          const pole = host.querySelector(`.kp-kod-zespol[data-osoba="${i}"]`);
+          const k = String(pole ? pole.value : "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+          if (k.length !== 5) {
+            blad(`Wpisz kod z karteczki osoby z numerem ${esc(nr)} — 5 znaków. Każda osoba z zespołu wpisuje swój kod.`);
+            if (pole) pole.focus();
+            return;
+          }
+          zespolDoWysylki.push({ numer: nr, kod: k });
+        }
+      }
       wyslij.disabled = true;
       status.textContent = "Wysyłam kartę…"; status.className = "kp-status";
       try {
@@ -653,7 +773,7 @@
         try { zalaczniki = await zalPaczka(id); } catch { zalaczniki = []; }
         status.textContent = zalaczniki.length ? `Wysyłam kartę i załączniki (${zalaczniki.length})…` : "Wysyłam kartę…";
         const odpowiedzi = Object.fromEntries(Object.entries(dane)
-          .filter(([k, v]) => !pomin.has(k) && v !== "" && v != null)
+          .filter(([k, v]) => !pomin.has(k) && !poleZespolu(k) && v !== "" && v != null)
           .map(([k, v]) => [k, word && String(v).startsWith("data:image") ? "[zrzut]" : String(v)]));
         const tresc = JSON.stringify({
           klasa: dane._klasa || def.klasa || "", numer: dane._nr, kod,
@@ -665,7 +785,9 @@
           samoocena: (window.Samoocena && window.Samoocena.naStronie()) || [],
           docx: word ? word.b64 : "", docx_nazwa: word ? word.nazwa : "",
           // skrypt Google v8 zapisuje je w podfolderze „Załączniki”; starszy je pomija
-          zalaczniki });
+          zalaczniki,
+          // praca w grupie (skrypt v9); bez tych pól — praca indywidualna jak dotąd
+          ...(zespolDoWysylki ? { zespol: zespolDoWysylki, kto_co: zesp.ktoCo } : {}) });
         let w;
         try {
           const resp = await fetch(ODBIOR, { method: "POST", body: tresc,
@@ -682,8 +804,20 @@
              uczeń może ją potem wczytać na dowolnym komputerze („Wczytaj → Z Dysku”),
              poprawić i wysłać jeszcze raz. Błąd zapisu nie psuje oddania. */
           status.textContent = "Karta dotarła — zapisuję kopię do poprawy…";
-          const kopia = await zapiszPostep({ kod, klasa: String(dane._klasa || def.klasa || "").toUpperCase().replace(/\s+/g, ""),
-            numer: String(dane._nr).trim() });
+          const klasaK = String(dane._klasa || def.klasa || "").toUpperCase().replace(/\s+/g, "");
+          // przy pracy w grupie kopia do poprawy dla każdej osoby (jej kodem) — każdy może poprawiać u siebie
+          let kopia = null;
+          for (const o of (zespolDoWysylki || [{ numer: String(dane._nr).trim(), kod }])) {
+            const k1 = await zapiszPostep({ kod: o.kod, klasa: klasaK, numer: o.numer });
+            if (!kopia || !(k1 && k1.ok && k1.zapisano)) kopia = k1;   // zostaje pierwszy błąd, jeśli był
+          }
+          if (zespolDoWysylki) host.querySelectorAll(".kp-kod-zespol").forEach((p) => { p.value = ""; });
+          /* Skrypt sprzed wersji 9 nie zna pracy w grupie: zapisał kartę tylko pod numerem osoby 1. */
+          const zespUwaga = !zespolDoWysylki ? ""
+            : Array.isArray(w.zespol)
+              ? ` <br>Praca zespołu <strong>${esc(w.zespol.join(" + "))}</strong> jest zapisana pod numerem każdej osoby.`
+              : ` <br><strong>Uwaga:</strong> skrypt nauczyciela nie obsługuje jeszcze pracy w grupie — karta jest zapisana tylko pod numerem ${esc(dane._nr)}. ` +
+                "Pozostałe osoby: pobierzcie dokument Word i oddajcie go w Dzienniku VULCAN.";
           const kopiaUwaga = kopia && kopia.ok && kopia.zapisano
             ? " <br>Kopia jest też zapisana na Dysku nauczyciela. Żeby poprawić pracę na innym komputerze: otwórz tę stronę, " +
               "wpisz numer, klasę i kod z karteczki, kliknij <strong>Wczytaj → Z Dysku</strong>, popraw i wyślij jeszcze raz."
@@ -701,17 +835,33 @@
           status.innerHTML = `<strong>Karta dotarła do nauczyciela</strong>${w.word ? " razem z dokumentem Word" : ""} ${esc(w.odebrano || "")}. ` +
             `Numer potwierdzenia: <strong>${esc(w.potwierdzenie || "")}</strong>. ` +
             "Karty nie musisz już oddawać w dzienniku. " +
-            "Po poprawkach możesz wysłać jeszcze raz." + kopiaUwaga + zalUwaga;
+            "Po poprawkach możesz wysłać jeszcze raz." + zespUwaga + kopiaUwaga + zalUwaga;
           status.className = "kp-status kp-ok";
           return;
         }
+        /* Praca w grupie: skrypt v9 wskazuje, czyj kod jest zły / który numer jest zablokowany. */
+        const nicNie = " Nic nie zostało zapisane — popraw i wyślij jeszcze raz.";
+        const zleNr = w && Array.isArray(w.numery) ? w.numery : null;
+        const prob = (n) => (w && w.pozostalo && typeof w.pozostalo === "object" && w.pozostalo[n] != null
+          ? ` (nr ${esc(n)}: zostało prób ${esc(w.pozostalo[n])})` : "");
         const komunikaty = {
-          zly_kod: `Ten kod nie pasuje do numeru ${esc(dane._nr)} w klasie ${esc(dane._klasa || def.klasa || "")}. Sprawdź numer, klasę i kod.` +
-            (w && w.pozostalo != null ? ` Zostało prób: ${esc(w.pozostalo)}.` : ""),
-          zablokowane: "Za dużo złych kodów dla tego numeru — wysyłanie jest zablokowane na godzinę.",
-          za_czesto: "Za dużo wysyłek w krótkim czasie. Odczekaj kilka minut.",
+          zly_kod: zleNr
+            ? (zleNr.length === 1
+                ? `Kod osoby z numerem <strong>${esc(zleNr[0])}</strong> nie pasuje do tego numeru w klasie ${esc(dane._klasa || def.klasa || "")}.`
+                : `Kody osób z numerami <strong>${esc(zleNr.join(", "))}</strong> nie pasują do tych numerów w klasie ${esc(dane._klasa || def.klasa || "")}.`) +
+              zleNr.map(prob).join("") + nicNie
+            : `Ten kod nie pasuje do numeru ${esc(dane._nr)} w klasie ${esc(dane._klasa || def.klasa || "")}. Sprawdź numer, klasę i kod.` +
+              (w && w.pozostalo != null && typeof w.pozostalo !== "object" ? ` Zostało prób: ${esc(w.pozostalo)}.` : ""),
+          zablokowane: w && w.numer != null
+            ? `Za dużo złych kodów dla numeru ${esc(w.numer)} — jego wysyłanie jest zablokowane na godzinę. Nic nie zostało zapisane.`
+            : "Za dużo złych kodów dla tego numeru — wysyłanie jest zablokowane na godzinę.",
+          za_czesto: w && w.numer != null
+            ? `Za dużo wysyłek numeru ${esc(w.numer)} w krótkim czasie. Odczekaj kilka minut. Nic nie zostało zapisane.`
+            : "Za dużo wysyłek w krótkim czasie. Odczekaj kilka minut.",
           za_duze: "Karta jest za duża do wysłania (zrzuty ekranu albo załączniki). Usuń największy załącznik i wyślij jeszcze raz — albo pobierz dokument Word i oddaj wszystko w Dzienniku VULCAN.",
-          brak_danych: "Brakuje numeru, klasy albo kodu.",
+          brak_danych: zespolDoWysylki
+            ? "Sprawdź klasę, numery zespołu (2–4 różne numery) i kody z karteczek."
+            : "Brakuje numeru, klasy albo kodu.",
           nieskonfigurowane: "Odbiór kart nie jest jeszcze włączony. Pobierz dokument Word i oddaj go w Dzienniku VULCAN.",
         };
         blad(komunikaty[w && w.blad] || "Serwer nauczyciela nie przyjął karty. Pobierz dokument Word i oddaj go w Dzienniku VULCAN.");
